@@ -1,25 +1,48 @@
-{ inputs, ... }:
+{ self, ... }:
 {
-  imports = [ inputs.treefmt-nix.flakeModule ];
-
   perSystem =
     { pkgs, ... }:
-    {
-      treefmt = {
-        # Used to find the project root
-        projectRootFile = "flake.lock";
-        flakeCheck = pkgs.stdenv.hostPlatform.system != "riscv64-linux";
-
-        programs = {
-          mdformat.enable = true;
-          yamlfmt.enable = true;
-          gofumpt.enable = true;
-          deadnix.enable = true;
+    let
+      treefmt = pkgs.treefmt.withConfig {
+        runtimeInputs = [
+          pkgs.deadnix
+          pkgs.gofumpt
+          pkgs.mdformat
+          pkgs.nixfmt-rs
+          pkgs.yamlfmt
+        ];
+        settings.formatter = {
+          deadnix = {
+            command = "deadnix";
+            options = [ "--edit" ];
+            includes = [ "*.nix" ];
+          };
+          gofumpt = {
+            command = "gofumpt";
+            options = [ "-w" ];
+            includes = [ "*.go" ];
+            excludes = [ "vendor/*" ];
+          };
+          mdformat = {
+            command = "mdformat";
+            includes = [ "*.md" ];
+          };
           nixfmt = {
-            enable = true;
-            package = pkgs.nixfmt;
+            command = "nixfmt";
+            includes = [ "*.nix" ];
+          };
+          yamlfmt = {
+            command = "yamlfmt";
+            includes = [
+              "*.yaml"
+              "*.yml"
+            ];
           };
         };
       };
+    in
+    {
+      formatter = treefmt;
+      checks.treefmt = treefmt.check self;
     };
 }

@@ -5,9 +5,6 @@
     nixpkgs.url = "https://nixos.org/channels/nixpkgs-unstable/nixexprs.tar.xz";
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
-
-    treefmt-nix.url = "github:numtide/treefmt-nix";
-    treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -21,7 +18,6 @@
           "x86_64-linux"
           "riscv64-linux"
 
-          "x86_64-darwin"
           "aarch64-darwin"
         ];
         perSystem =
