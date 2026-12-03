@@ -4,7 +4,7 @@
 }:
 pkgs.buildGoModule {
   pname = "ssh-to-pgp";
-  version = "1.1.6";
+  version = "1.1.7";
 
   src = ./.;
 
