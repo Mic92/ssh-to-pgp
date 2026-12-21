@@ -1,6 +1,6 @@
 {
   pkgs ? import <nixpkgs> { },
-  vendorHash ? "sha256-8E8wo+XLb/jNdwKt1s2KbleblgPyvK02Q2Nfmm8GwxY=",
+  vendorHash ? "sha256-YK3bjrUi+B4f9zsDJndPjiDp4DpF23ujKOju/JecplE=",
 }:
 pkgs.buildGoModule {
   pname = "ssh-to-pgp";
